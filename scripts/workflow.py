@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,7 +13,8 @@ import wave
 ROOT = Path(__file__).resolve().parents[1]
 RATES = {12, 16, 24, 25, 30}
 SHAPES = {"vertical": (540, 960), "wide": (960, 540)}
-TONES = {"ping": (784, .16), "thud": (122, .22), "spark": (1046, .28)}
+TONES = {"ping": (784, .16), "thud": (122, .22), "spark": (1046, .28), "rail": (71, .92),
+         "latch": (240, .31), "step": (115, .13)}
 SAMPLE_RATE = 24000
 
 
@@ -78,13 +80,24 @@ def write_srt(captions, output):
 def write_effects(effects, duration, output):
     import array
     mix = [0.0] * round(SAMPLE_RATE * duration)
-    for e in effects:
-        hz, seconds = TONES[e["kind"]]
+    for index, e in enumerate(effects):
+        kind = e["kind"]
+        rng = random.Random(index+15)
+        hz, seconds = TONES[kind]
         start = round(SAMPLE_RATE * e["at"])
         for i in range(min(round(SAMPLE_RATE * seconds), len(mix) - start)):
             t = i / SAMPLE_RATE
             envelope = min(1., t / .008) * math.exp(-t * 16) * min(1., (seconds - t) / .024)
-            mix[start + i] += .24 * envelope * (math.sin(2 * math.pi * hz * t) + .24 * math.sin(4 * math.pi * hz * t))
+            tone = math.sin(2 * math.pi * hz * t)
+            if kind == "rail":
+                envelope = min(1., t/.08) * min(1., (seconds-t)/.22)
+                sound = .12 * envelope * (.54*tone + .14*math.sin(6*math.pi*hz*t) + .3*rng.uniform(-1,1))
+            elif kind in ("step", "latch"):
+                impulse = envelope + (max(0., 1.-(t-.062)*28)*.26 if .062 < t < .096 else 0.)
+                sound = .22 * impulse * (.56*tone + .44*rng.uniform(-1,1))
+            else:
+                sound = .24 * envelope * (tone + .24 * math.sin(4 * math.pi * hz * t))
+            mix[start + i] += sound
     data = array.array("h", (round(32767 * min(.8, max(-.8, x))) for x in mix))
     if sys.byteorder != "little":
         data.byteswap()

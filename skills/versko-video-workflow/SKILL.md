@@ -5,7 +5,7 @@ description: Plan, animate, mix, caption, render, and review an original short f
 
 # Versko Video Workflow
 
-Work in the standalone Versko Video Workflow repo. Read `guides/production.md` before production and `guides/format.md` before writing the manifest or scene script. Find their paths from the repository root. Do not assume tools, accounts, or paid credits are installed. Never publish, buy, or send work without the owner's specific authorization.
+Resolve the runtime beside this SKILL.md when installed, or in the repository root when reading it from the source checkout. Read `guides/production.md` before production and `guides/format.md` before writing the manifest or scene script. Do not assume tools, accounts, or paid credits are installed. Never publish, buy, or send work without the owner's specific authorization.
 
 1. Write the finish line: duration, format, character, action, sound, goal. If the brief leaves choices open, choose a practical default and state it.
 2. Write only enough narration to carry the story. Put something visibly wrong, surprising, funny, or useful in the first second. Draft a shot table: time in/out, thing that changes on screen, pose or camera move, words, effect. Give every beat a job.

@@ -1,0 +1,18 @@
+{
+  "version":1,"format":"vertical","fps":16,"duration":10,
+  "captions":[
+    {"start":0.12,"end":2.6,"text":"The last train had one passenger."},
+    {"start":2.6,"end":5.75,"text":"It was waiting for someone."},
+    {"start":5.9,"end":9.80,"text":"Lio thought the moon was supposed to stay up."}
+  ],
+  "effects":[
+    {"at":0.02,"kind":"rail"},
+    {"at":1.05,"kind":"rail"},
+    {"at":2.65,"kind":"latch"},
+    {"at":3.86,"kind":"step"},
+    {"at":4.34,"kind":"step"},
+    {"at":5.88,"kind":"thud"},
+    {"at":6.52,"kind":"spark"},
+    {"at":8.47,"kind":"latch"}
+  ]
+}
