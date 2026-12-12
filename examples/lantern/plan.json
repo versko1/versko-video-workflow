@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "format": "vertical",
+  "fps": 16,
+  "duration": 8,
+  "captions": [
+    {"start": 0.12, "end": 2.75, "text": "The lighthouse blinked twice."},
+    {"start": 2.75, "end": 5.30, "text": "Something offshore answered."},
+    {"start": 5.30, "end": 7.88, "text": "It brought its own light."}
+  ],
+  "effects": [
+    {"at": 0.18, "kind": "ping"},
+    {"at": 0.93, "kind": "ping"},
+    {"at": 3.00, "kind": "thud"},
+    {"at": 5.45, "kind": "spark"}
+  ]
+}
