@@ -32,6 +32,9 @@ python3 scripts/install_skill.py codex --project /path/to/your-project
 python3 scripts/install_skill.py claude --project /path/to/your-project
 ```
 
+
+After a successful install, look for `SKILL.md` in `.agents/skills/versko-video-workflow/` for Codex or `.claude/skills/versko-video-workflow/` for Claude Code. Both paths are relative to the directory passed to `--project`. If the skill directory already exists, the installer exits and preserves the files there.
+
 The installer only copies the skill, guides, and local render scripts, under [Codex’s project skills directory](https://developers.openai.com/api/reference/cli) or [Claude Code’s project skills directory](https://code.claude.com/docs/en/skills). It does not install Blender or FFmpeg, enable hooks, or send data. Start a new agent session in that project and ask for `$versko-video-workflow` in Codex or `/versko-video-workflow` in Claude Code.
 
 ## Use it with an agent
