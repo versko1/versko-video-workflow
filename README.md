@@ -12,10 +12,17 @@ A short film should survive with the sound off, and still make sense when you on
 
 ## Run the example locally
 
-Install Python 3.10+, Blender (tested on 4.3), and FFmpeg with `ffprobe`, `libx264`, and subtitle support (`libass`). Ensure their commands are available on your PATH. Start in a local clone of this public repository:
+From a local clone, use Python 3.10+ to validate the example timeline.
 
 ```sh
 python3 scripts/workflow.py check examples/lantern/plan.json
+```
+
+Expect `Valid plan: 8s, 16fps, vertical`. This check validates the frame rate, caption timing, and sound effect cues using Python alone.
+
+To render the example, install Blender (tested on 4.3) and FFmpeg with `ffprobe`, `libx264`, and subtitle support (`libass`). Ensure their commands are available on your PATH.
+
+```sh
 python3 scripts/workflow.py render examples/lantern/plan.json --out build/lantern
 python3 -m unittest discover -s tests -v
 ```
